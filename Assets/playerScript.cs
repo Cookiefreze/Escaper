@@ -1,3 +1,4 @@
+using System;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -14,6 +15,8 @@ public class player1_Script : MonoBehaviour
     [SerializeField] float accelGroth = 2;
     [SerializeField] float startDrift = 1;
     [SerializeField] float currentDrift;
+    public float Hp = 3;
+    public float type;
 
     
     Vector2 target;
@@ -22,6 +25,14 @@ public class player1_Script : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        if(gameObject.name == "Player1")
+        {
+            type = 1;
+        }
+        else
+        {
+            type = 2;
+        }
         
     }
 
@@ -33,6 +44,10 @@ public class player1_Script : MonoBehaviour
     void FixedUpdate()
     {
         _movementdir = playerInput.actions["Move"].ReadValue<Vector2>();
+        Vector2 dir = rigidbody2D.linearVelocity.normalized;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg-90;
+        rigidbody2D.MoveRotation(angle);
+
 
         // Speed up
         if(_movementdir != Vector2.zero)

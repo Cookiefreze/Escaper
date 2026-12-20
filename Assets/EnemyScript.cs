@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.U2D.IK;
 
@@ -16,11 +17,21 @@ public class Enemy1_Script : MonoBehaviour
     public bool dupIsEnable;
     public float maxEnemies = 40;
     float knockCd;
+    float Type;
+    public PointScript pointScript;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         currentDupCd = dupCd;
+    if(gameObject.name == "Enemy1")
+        {
+            Type = 1;
+        }
+        else
+        {
+            Type = 2;
+        }
     }
 
     // Update is called once per frame
@@ -37,12 +48,16 @@ public class Enemy1_Script : MonoBehaviour
             {
                 dupIsEnable = true;
             }
+
     }
     void FixedUpdate()
     {
         if(knockCd <= 0)
         {
         Vector2 target = Vector2.Min((playerTransform.position-transform.position).normalized*speed,new Vector2(10,10));
+        Vector2 dir = rigidbody2D.linearVelocity.normalized;
+        float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg-90;
+        rigidbody2D.MoveRotation(angle);
         if(Vector2.Dot(rigidbody2D.linearVelocity,target) < 0f)
         {
         rigidbody2D.linearVelocity = Vector2.MoveTowards(rigidbody2D.linearVelocity,target,drift*Time.fixedDeltaTime * 4);
@@ -70,7 +85,15 @@ public class Enemy1_Script : MonoBehaviour
     }
     void dup()
     {
-        Instantiate(gameObject, transform.position-new Vector3(-2,-2), transform.rotation);
+        Vector3[] dir = {
+            Vector3.up,
+            Vector3.down,
+            Vector3.left,
+            Vector3.right
+
+    };
+        Vector3 spawnPoint = transform.TransformPoint(dir [UnityEngine.Random.Range(0,dir.Length)]);
+        Instantiate(gameObject, spawnPoint, transform.rotation);
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
@@ -79,6 +102,21 @@ public class Enemy1_Script : MonoBehaviour
             Vector2 collisionPosition = collision.GetContact(0).normal;
             rigidbody2D.linearVelocity = collisionPosition*10;
             knockCd = 1;
+        }
+        else if(collision.gameObject.tag == "player")
+        {
+            float playerType = collision.gameObject.GetComponent<player1_Script>().type;
+            if(playerType == Type)
+            {
+                collision.gameObject.GetComponent<player1_Script>().Hp -= 1;
+            }
+            else
+            {
+                pointScript.point += 1;
+
+                Destroy(gameObject);
+
+            }
         }
     }
 }
