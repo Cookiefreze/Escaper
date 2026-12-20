@@ -295,7 +295,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
@@ -479,7 +479,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a16e615f6d7944e81aa5851547d547e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  deadZoneRadius: 5
+  deadZoneRadius: 3
+  player: {fileID: 173184969}
+  smoothTime: 0.55
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -632,7 +634,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
@@ -1020,7 +1022,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a16e615f6d7944e81aa5851547d547e2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  deadZoneRadius: 5
+  deadZoneRadius: 3
+  player: {fileID: 872446562}
+  smoothTime: 0.55
 --- !u!1 &2115432267
 GameObject:
   m_ObjectHideFlags: 0
